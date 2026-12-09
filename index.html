@@ -10,7 +10,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --fs:17px;
+  --fs:18px;
   --bg:#f3f4f7; --surface:#ffffff; --surface2:#f7f8fa; --fg:#0e1116; --fg2:#3b424d; --fg3:#6b7380;
   --line:#e2e5ea; --line2:#cfd4db; --accent:#2f5bd8; --accent-soft:#e7edfc; --accent-fg:#ffffff;
   --warm:#b4461a; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
@@ -72,7 +72,7 @@ main{max-width:880px;margin:0 auto;padding:14px 14px 90px}
 #doc{display:none}
 .doc-head{padding:6px 2px 4px}
 .doc-head h2{margin:0;font-size:1.35em;line-height:1.35;font-weight:800;letter-spacing:-.02em}
-.doc-head small{display:block;margin-top:6px;color:var(--fg3);font-size:13px;font-weight:600}
+.doc-head small{display:block;margin-top:6px;color:var(--fg);font-size:14px;font-weight:600}
 .prose{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 18px 22px;margin-top:12px;box-shadow:var(--shadow)}
 .prose h1{font-size:1.3em;margin:18px 0 8px;font-weight:800;line-height:1.35}
 .prose h2{font-size:1.18em;margin:30px 0 10px;padding-top:12px;border-top:1px solid var(--line);font-weight:800;line-height:1.4}
@@ -83,11 +83,11 @@ main{max-width:880px;margin:0 auto;padding:14px 14px 90px}
 .prose ul,.prose ol{padding-left:1.3em;margin:8px 0}
 .prose li{margin:4px 0}
 .prose li::marker{color:var(--fg3)}
-.prose blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--warm);background:var(--surface2);border-radius:0 10px 10px 0;color:var(--fg2)}
+.prose blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--warm);background:var(--surface2);border-radius:0 10px 10px 0;color:var(--fg)}
 .prose code{background:var(--surface2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.88em}
 .prose hr{border:none;border-top:1px dashed var(--line2);margin:24px 0}
 .tw{overflow-x:auto;margin:12px -4px;border:1px solid var(--line);border-radius:12px}
-.prose table{border-collapse:collapse;width:100%;font-size:.86em;line-height:1.55}
+.prose table{border-collapse:collapse;width:100%;font-size:.95em;line-height:1.55}
 .prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
 .prose th{position:sticky;top:0;background:var(--thead);font-weight:800;white-space:nowrap}
 .prose tr:last-child td{border-bottom:none}
@@ -103,7 +103,7 @@ main{max-width:880px;margin:0 auto;padding:14px 14px 90px}
   .prose table.stack td{display:block;border:none;max-width:none;padding:5px 0}
   .prose table.stack td.empty{display:none}
   .prose table.stack td:first-child{font-size:1.04em;font-weight:800;padding:2px 0 7px;margin-bottom:4px;border-bottom:1px dashed var(--line2)}
-  .prose table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.8em;font-weight:800;color:var(--fg3);margin-bottom:1px}
+  .prose table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.9em;font-weight:800;color:var(--fg);margin-bottom:1px}
 }
 .tr{font-size:.95em}.tr p{margin:0}
 .ts{display:inline-block;min-width:3.4em;margin-right:6px;padding:0 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);
@@ -192,7 +192,7 @@ const store = {
 };
 
 /* ---------- 글자 크기 · 테마 ---------- */
-const SIZES = [['작게', 15], ['보통', 17], ['크게', 19], ['더 크게', 21], ['아주 크게', 23]];
+const SIZES = [['작게', 16], ['보통', 18], ['크게', 20], ['더 크게', 22], ['아주 크게', 24]];  // 2026-12-10 센터장님 "글자 키우라" — 한 단계씩 1px 키움
 const THEMES = [['auto', '자동'], ['light', '라이트'], ['dark', '다크']];
 let fsIdx = 1, theme = 'dark';  // 기본 다크(2026-10-23 사용자 "텔레그램 미니앱은 다크가 기본") — 고르면 그 값을 기억
 function applyFs() { document.documentElement.style.setProperty('--fs', SIZES[fsIdx][1] + 'px');
